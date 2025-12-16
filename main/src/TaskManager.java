@@ -36,7 +36,7 @@ public class TaskManager {
 
         TaskProperties taskToUpdate = tasks.stream()
                 .filter(task -> task != null)
-                .filter(task -> cleanId.equals(task.getId())) // Comparação exata
+                .filter(task -> cleanId.equals(task.getId())) 
                 .findFirst()
                 .orElse(null);
 
@@ -102,9 +102,9 @@ public class TaskManager {
         String cleanId = id.trim().replace("\"", "");
 
         return tasks.stream()
-                .filter(Objects::nonNull) // Filtra tarefas nulas
-                .filter(task -> task.getId() != null) // Filtra IDs nulos
-                .filter(task -> task.getId().equals(cleanId)) // Comparação exata
+                .filter(Objects::nonNull) 
+                .filter(task -> task.getId() != null) 
+                .filter(task -> task.getId().equals(cleanId))
                 .findFirst()
                 .orElse(null);
     }
