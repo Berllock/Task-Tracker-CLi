@@ -3,7 +3,7 @@
 ![Java](https://img.shields.io/badge/Java-17+-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-Um gerenciador de tarefas via linha de comando (CLI) que permite criar, atualizar e acompanhar suas tarefas diárias.
+Gerenciador de tarefas via linha de comando (CLI) que permite criar, atualizar e acompanhar suas tarefas diárias. Feito com o objetivo de treinar alguns dos conceitos básicos de POO.
 
 ## 📦 Funcionalidades
 
