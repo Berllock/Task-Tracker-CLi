@@ -9,7 +9,7 @@ task = {
 }
 
 def is_valid_command(command):
-    return command in ["add", "list"]
+    return command in ["add", "list", "update"]
 
 def load_tasks():
 
@@ -22,7 +22,6 @@ def load_tasks():
         tasks = json.load(file)
     
     return tasks
-
 
 def add_task(description):
     tasks = load_tasks()
@@ -56,6 +55,20 @@ def list_task():
         print(f"Descrição: {t['description']}")
         print(f"Status: {t['status']}")
 
+def update_task(task_id, description):
+    tasks = load_tasks()
+
+    for task in tasks:
+        if (task["id"] == task_id):
+            task["description"] = description
+            save_tasks(tasks)
+            
+            print("Tarefa atualizada com sucesso") 
+            return
+
+    print("Tarefa não encontrada")
+
+
 if len(sys.argv) < 2:
     print ("Insira um comando")
     sys.exit(1)
@@ -66,12 +79,26 @@ if not is_valid_command(sys.argv[1]):
 
 command = sys.argv[1]
 
-if len(sys.argv) < 3 and command != "list":
+if command == "add" and len(sys.argv) < 3:
     print("Insira uma descrição")
+    sys.exit(1)
+
+if command == "update" and len(sys.argv) < 4:
+    print("Informe o ID e a nova descrição.")
     sys.exit(1)
 
 if command == "add":
     add_task(sys.argv[2])
 elif command == "list":
     list_task()
+elif command == "update":
+    try:
+        task_id = int(sys.argv[2])
+    except ValueError:
+        print("O ID precisa ser um numero inteiro.")
+        sys.exit(1)
+    
+    update_task(task_id, sys.argv[3])
+
+
 
