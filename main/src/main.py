@@ -2,14 +2,16 @@ import sys
 import json
 from pathlib import Path
 
-task = {
-    "id": "",
-    "description": "",
-    "status": "todo"
-}
-
 def is_valid_command(command):
-    return command in ["add", "list", "update"]
+    return command in ["add", "list", "update", "delete"]
+
+def create_id(tasks):
+    if not tasks:
+        next_id = 1
+        return next_id
+    else: 
+        next_id = [task["id"] for task in tasks]
+        return max(next_id) + 1
 
 def load_tasks():
 
@@ -27,7 +29,7 @@ def add_task(description):
     tasks = load_tasks()
 
     task = {
-        "id": len(tasks) + 1,
+        "id": create_id(tasks),
         "description": description,
         "status": "todo"
     }
@@ -68,6 +70,25 @@ def update_task(task_id, description):
 
     print("Tarefa não encontrada")
 
+def delete_tasks(task_id):
+
+    tasks = load_tasks()
+
+    for task in tasks:
+        if task["id"] == task_id:
+            tasks.remove(task)
+            save_tasks(tasks)
+            print("Tarefa apagada com sucesso!")
+            return
+
+    print("Tarefa não encontrada.")
+
+def validate_int(task_id):
+    try:
+        return int(task_id)
+    except ValueError:
+        print("O ID precisa ser um numero inteiro.")
+        sys.exit(1)
 
 if len(sys.argv) < 2:
     print ("Insira um comando")
@@ -87,18 +108,21 @@ if command == "update" and len(sys.argv) < 4:
     print("Informe o ID e a nova descrição.")
     sys.exit(1)
 
+if command == "delete" and len(sys.argv) < 3:
+    print("Informe o ID da tarefa.")
+    sys.exit(1)
+
 if command == "add":
     add_task(sys.argv[2])
 elif command == "list":
     list_task()
 elif command == "update":
-    try:
-        task_id = int(sys.argv[2])
-    except ValueError:
-        print("O ID precisa ser um numero inteiro.")
-        sys.exit(1)
+    task_id = validate_int(sys.argv[2])
     
     update_task(task_id, sys.argv[3])
+elif command == "delete":
+    task_id = validate_int(sys.argv[2])
+    delete_tasks(task_id)
 
 
 
